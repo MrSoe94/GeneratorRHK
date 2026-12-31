@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panduan RHK & Target SKP Tenaga Teknis (ASN DIGITAL)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+        .copy-btn-inline { transition: all 0.15s ease; }
+        .copy-btn-inline:active { transform: scale(0.92); }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #ffffff !important; }
+            .print-only { display: block !important; }
+            .print-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- HEADER APLIKASI -->
+    <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-30 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <!-- Brand & Title -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center shadow-inner shrink-0">
+                    <i class="fa-solid fa-file-signature text-lg text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-base font-extrabold tracking-tight leading-tight">
+                        Panduan RHK & Target SKP Tenaga Teknis
+                    </h1>
+                    <p class="text-[11px] text-slate-300">
+                        Cascading Dropdown • Siap Copy-Paste ke <span class="text-amber-300 font-semibold">ASN DIGITAL / e-Kinerja BKN</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Controls: Mode Switcher & Action Buttons -->
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- Toggle Mode Trajektori vs Non-Trajektori -->
+                <div class="bg-slate-800 p-1 rounded-xl flex items-center w-full sm:w-auto border border-slate-700">
+                    <button id="btn-mode-traj" onclick="setMode('trajektori')" class="flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 bg-brand-600 text-white shadow">
+                        <i class="fa-solid fa-chart-line"></i> Trajektori
+                    </button>
+                    <button id="btn-mode-nontraj" onclick="setMode('non-trajektori')" class="flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 text-slate-300 hover:text-white">
+                        <i class="fa-solid fa-minus"></i> Non-Trajektori
+                    </button>
+                </div>
+
+                <!-- Tombol Database GitHub Raw -->
+                <button onclick="openGithubDbModal()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 flex items-center gap-1.5 transition" title="Atur Database JSON dari GitHub Raw">
+                    <i class="fa-brands fa-github text-sm"></i> <span class="hidden sm:inline">DB GitHub</span>
+                </button>
+
+                <!-- Tombol Salin ke Excel -->
+                <button onclick="copyAllTabSeparated()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white flex items-center gap-1.5 transition shadow-sm" title="Salin seluruh tabel format Tab-Separated untuk Excel">
+                    <i class="fa-solid fa-file-excel"></i> <span class="hidden sm:inline">Salin Excel</span>
+                </button>
+
+                <!-- Tombol Cetak / PDF -->
+                <button onclick="window.print()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-900 flex items-center gap-1.5 transition shadow-sm">
+                    <i class="fa-solid fa-print"></i> <span class="hidden sm:inline">Cetak</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex-1 w-full space-y-5">
+
+        <!-- Banner Informasi Mode -->
+        <div class="bg-gradient-to-r from-brand-50 to-indigo-50 border border-brand-100 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+            <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                    <i id="mode-banner-icon" class="fa-solid fa-chart-line text-sm"></i>
+                </div>
+                <div>
+                    <h2 id="mode-banner-title" class="text-sm font-bold text-slate-900">Mode Trajektori Aktif (Bertahap per Triwulan)</h2>
+                    <p id="mode-banner-desc" class="text-xs text-slate-600 mt-0.5">
+                        Target tahunan otomatis dibagi ke dalam TW 1, TW 2, TW 3, dan TW 4 sesuai pola distribusi (Linear, Akselerasi, Front-Loaded, atau Manual).
+                    </p>
+                </div>
+            </div>
+            <!-- Status Sumber Database -->
+            <div class="shrink-0">
+                <button onclick="openGithubDbModal()" id="db-source-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-[11px] font-semibold text-slate-700 hover:bg-slate-50 shadow-sm transition">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Database Lokal Aktif
+                </button>
+            </div>
+        </div>
+
+        <!-- CARD FORMULIR CASCADING DROPDOWN -->
+        <section id="form-card" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 no-print">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-brand-100 text-brand-700 flex items-center justify-center font-bold text-xs">1</span>
+                    <h3 class="text-sm sm:text-base font-bold text-slate-900">Susun RHK & Target (Dropdown Turunan)</h3>
+                    <span id="editing-badge" class="hidden bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                        Sedang Mengedit Baris
+                    </span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="loadSampleData()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                        <i class="fa-solid fa-wand-magic-sparkles mr-1 text-brand-600"></i> Muat Contoh
+                    </button>
+                    <button onclick="confirmReset()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 transition">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> Reset
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                <!-- Baris 1: Jabatan Tenaga Teknis & Jenis RHK -->
+                <div class="md:col-span-8">
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                        Jabatan / Kelompok Tenaga Teknis
+                    </label>
+                    <select id="jabatan-filter" onchange="onJabatanChange()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <option value="Penata Layanan Operasional">Penata Layanan Operasional</option>
+                        <option value="Pengadministrasi Perkantoran">Pengadministrasi Perkantoran</option>
+                        <option value="Operator Layanan Operasional">Operator Layanan Operasional</option>
+                        <option value="Pengolah Data dan Informasi">Pengolah Data dan Informasi</option>
+                        <option value="Teknisi Sarana dan Prasarana">Teknisi Sarana dan Prasarana</option>
+                    </select>
+                </div>
+
+                <div class="md:col-span-4">
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Jenis RHK</label>
+                    <select id="f-jenis" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <option value="Utama">Utama</option>
+                        <option value="Tambahan">Tambahan</option>
+                    </select>
+                </div>
+
+                <!-- Baris 2: RHK Pimpinan yang Diintervensi -->
+                <div class="md:col-span-12">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="text-xs font-bold text-slate-700">RHK Pimpinan yang Diintervensi</label>
+                        <button onclick="copyFromField('f-rhk-pimpinan', 'RHK Pimpinan')" class="copy-btn-inline text-[11px] font-semibold text-brand-600 hover:text-brand-800 flex items-center gap-1">
+                            <i class="fa-regular fa-copy"></i> Copy RHK Pimpinan
+                        </button>
+                    </div>
+                    <select id="f-rhk-pimpinan" onchange="onRhkPimpinanChange()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"></select>
+                </div>
+
+                <!-- Baris 3: RHK Pegawai -->
+                <div class="md:col-span-12">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="text-xs font-bold text-slate-700">Rencana Hasil Kerja (RHK) Pegawai</label>
+                        <button onclick="copyEffectiveRhkPegawai()" class="copy-btn-inline text-[11px] font-semibold text-brand-600 hover:text-brand-800 flex items-center gap-1">
+                            <i class="fa-regular fa-copy"></i> Copy RHK Pegawai
+                        </button>
+                    </div>
+                    <select id="f-rhk-pegawai" onchange="onRhkPegawaiChange()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"></select>
+                    <div id="wrap-rhk-pegawai-custom" class="hidden mt-2">
+                        <input id="f-rhk-pegawai-custom" type="text" placeholder="Ketik manual RHK Pegawai di sini..." class="w-full px-3 py-2 rounded-xl border border-brand-300 bg-brand-50/40 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                </div>
+
+                <!-- Baris 4: Aspek & Indikator Kinerja Individu (IKI) -->
+                <div class="md:col-span-3">
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Aspek</label>
+                    <select id="f-aspek" onchange="onAspekChange()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <option value="Kuantitas">Kuantitas</option>
+                        <option value="Kualitas">Kualitas</option>
+                        <option value="Waktu">Waktu</option>
+                        <option value="Biaya">Biaya</option>
+                    </select>
+                </div>
+
+                <div class="md:col-span-9">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="text-xs font-bold text-slate-700">Indikator Kinerja Individu (IKI)</label>
+                        <button onclick="copyEffectiveIKI()" class="copy-btn-inline text-[11px] font-semibold text-brand-600 hover:text-brand-800 flex items-center gap-1">
+                            <i class="fa-regular fa-copy"></i> Copy Indikator
+                        </button>
+                    </div>
+                    <select id="f-iki" onchange="onIkiChange()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"></select>
+                    <div id="wrap-iki-custom" class="hidden mt-2">
+                        <input id="f-iki-custom" type="text" placeholder="Ketik manual Indikator Kinerja Individu (IKI) di sini..." class="w-full px-3 py-2 rounded-xl border border-brand-300 bg-brand-50/40 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                </div>
+
+                <!-- Baris 5: Target Tahunan & Satuan -->
+                <div class="md:col-span-3">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="text-xs font-bold text-slate-700">Target Tahunan</label>
+                        <button onclick="copyText(getTargetFormatted(), 'Target Tahunan')" class="copy-btn-inline text-[11px] font-semibold text-emerald-600 hover:text-emerald-800 flex items-center gap-1">
+                            <i class="fa-regular fa-copy"></i> Copy
+                        </button>
+                    </div>
+                    <input id="f-target-tahunan" type="number" step="any" value="120" oninput="updateTrajectoryCalculation()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+
+                <div class="md:col-span-3">
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Satuan</label>
+                    <select id="f-satuan" onchange="updateTrajectoryCalculation()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <option value="Layanan">Layanan</option>
+                        <option value="Dokumen">Dokumen</option>
+                        <option value="Laporan">Laporan</option>
+                        <option value="Berkas">Berkas</option>
+                        <option value="Kegiatan">Kegiatan</option>
+                        <option value="Unit">Unit</option>
+                        <option value="Paket">Paket</option>
+                        <option value="Bulan">Bulan</option>
+                        <option value="Hari">Hari</option>
+                        <option value="%">%</option>
+                    </select>
+                </div>
+
+                <!-- Pola Distribusi Trajektori -->
+                <div id="wrap-traj-pola" class="md:col-span-6">
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                        Pola Distribusi Trajektori <span class="text-slate-400 font-normal">(Satuan: <span id="badge-satuan-preview" class="font-semibold text-brand-700">Layanan</span>)</span>
+                    </label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <button type="button" data-pola="linear" onclick="setPola('linear')" class="pola-btn px-3 py-2 rounded-xl text-xs font-bold border transition bg-brand-600 text-white border-brand-600 shadow-sm">Linear</button>
+                        <button type="button" data-pola="akselerasi" onclick="setPola('akselerasi')" class="pola-btn px-3 py-2 rounded-xl text-xs font-semibold border transition bg-white text-slate-600 border-slate-300 hover:bg-slate-100">Akselerasi</button>
+                        <button type="button" data-pola="frontloaded" onclick="setPola('frontloaded')" class="pola-btn px-3 py-2 rounded-xl text-xs font-semibold border transition bg-white text-slate-600 border-slate-300 hover:bg-slate-100">Front-Loaded</button>
+                        <button type="button" data-pola="manual" onclick="setPola('manual')" class="pola-btn px-3 py-2 rounded-xl text-xs font-semibold border transition bg-white text-slate-600 border-slate-300 hover:bg-slate-100">Manual</button>
+                    </div>
+                </div>
+
+                <!-- Input TW 1 - TW 4 (Hanya tampil pada Mode Trajektori) -->
+                <div id="wrap-traj-inputs" class="md:col-span-12 bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="text-[11px] font-bold text-indigo-800">Triwulan 1 (TW1)</label>
+                                <button onclick="copyText(getTwFormatted('tw1'), 'Target TW1')" class="copy-btn-inline text-[10px] font-semibold text-brand-600 hover:text-brand-800"><i class="fa-regular fa-copy"></i> Copy</button>
+                            </div>
+                            <input id="f-tw1" type="number" step="any" oninput="onManualTwInput()" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-bold text-slate-900">
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="text-[11px] font-bold text-indigo-800">Triwulan 2 (TW2)</label>
+                                <button onclick="copyText(getTwFormatted('tw2'), 'Target TW2')" class="copy-btn-inline text-[10px] font-semibold text-brand-600 hover:text-brand-800"><i class="fa-regular fa-copy"></i> Copy</button>
+                            </div>
+                            <input id="f-tw2" type="number" step="any" oninput="onManualTwInput()" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-bold text-slate-900">
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="text-[11px] font-bold text-indigo-800">Triwulan 3 (TW3)</label>
+                                <button onclick="copyText(getTwFormatted('tw3'), 'Target TW3')" class="copy-btn-inline text-[10px] font-semibold text-brand-600 hover:text-brand-800"><i class="fa-regular fa-copy"></i> Copy</button>
+                            </div>
+                            <input id="f-tw3" type="number" step="any" oninput="onManualTwInput()" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-bold text-slate-900">
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="text-[11px] font-bold text-indigo-800">Triwulan 4 (TW4)</label>
+                                <button onclick="copyText(getTwFormatted('tw4'), 'Target TW4')" class="copy-btn-inline text-[10px] font-semibold text-brand-600 hover:text-brand-800"><i class="fa-regular fa-copy"></i> Copy</button>
+                            </div>
+                            <input id="f-tw4" type="number" step="any" oninput="onManualTwInput()" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-bold text-slate-900">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons Form -->
+            <div class="flex flex-wrap items-center justify-end gap-2 mt-5 pt-4 border-t border-slate-100">
+                <button onclick="copyDraftLine()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 transition flex items-center gap-1.5">
+                    <i class="fa-regular fa-clipboard"></i> Copy 1 Baris Draf
+                </button>
+                <button id="btn-cancel-edit" onclick="cancelEdit()" class="hidden px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 transition">
+                    Batal Edit
+                </button>
+                <button onclick="submitRHK()" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-brand-600 hover:bg-brand-700 text-white shadow-md transition flex items-center gap-1.5">
+                    <i id="btn-submit-icon" class="fa-solid fa-plus"></i>
+                    <span id="btn-submit-text">Tambahkan ke Daftar Panduan</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- HEADER KHUSUS CETAK -->
+        <div class="hidden print-only text-center mb-4">
+            <h2 class="text-lg font-extrabold text-slate-900">PANDUAN RHK & TARGET SKP PEGAWAI</h2>
+            <p id="print-subtitle" class="text-xs font-semibold text-slate-600 mt-0.5">TENAGA TEKNIS • MODE TRAJEKTORI • ASN DIGITAL</p>
+        </div>
+
+        <!-- TABEL DAFTAR PANDUAN RHK -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-card">
+            <div class="px-4 sm:px-6 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 no-print">
+                <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs">2</span>
+                    <h3 class="text-sm sm:text-base font-bold text-slate-900">Daftar RHK & Target Siap Copy-Paste</h3>
+                    <span id="count-badge" class="bg-slate-100 text-slate-700 text-[11px] font-bold px-2.5 py-0.5 rounded-full">0 Item</span>
+                </div>
+                <p class="text-[11px] text-slate-500">Klik ikon <i class="fa-regular fa-copy"></i> di setiap kolom untuk menyalin langsung ke ASN DIGITAL.</p>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse min-w-[960px]">
+                    <thead>
+                        <tr class="bg-slate-50 text-slate-600 text-[11px] uppercase tracking-wider border-b border-slate-200">
+                            <th class="py-3 px-3 text-center w-10">No</th>
+                            <th class="py-3 px-3 w-[18%]">RHK Pimpinan</th>
+                            <th class="py-3 px-3 w-[22%]">RHK Pegawai</th>
+                            <th class="py-3 px-3 text-center w-20">Aspek</th>
+                            <th class="py-3 px-3 w-[20%]">Indikator Kinerja Individu (IKI)</th>
+                            <th class="py-3 px-3 text-center w-28">Target Tahunan</th>
+                            <th class="py-3 px-3 w-[18%]">Distribusi Trajektori</th>
+                            <th class="py-3 px-3 text-center w-24 no-print">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rhk-table-body" class="divide-y divide-slate-100 text-xs"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center text-[11px] text-slate-500 py-4 no-print">
+        Panduan RHK & Target SKP Tenaga Teknis • Kompatibel dengan e-Kinerja BKN (ASN DIGITAL) • Data tersimpan otomatis di browser Anda.
+    </footer>
+
+    <!-- CUSTOM MODAL -->
+    <div id="custom-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
+            <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                <h4 id="modal-title" class="text-sm font-bold text-slate-900">Judul Modal</h4>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="modal-body" class="p-5 text-xs text-slate-700"></div>
+            <div id="modal-footer" class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2"></div>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        // ============================================================
+        // DATABASE CASCADING DROPDOWN KHUSUS TENAGA TEKNIS (FALLBACK LOKAL)
+        // Struktur: Jabatan -> RHK Pimpinan -> RHK Pegawai -> Aspek -> IKI[]
+        // Catatan: Setelah Anda mengunggah skp-database.json ke GitHub Raw,
+        // isi objek ini boleh dikosongkan agar file HTML semakin ringan.
+        // ============================================================
+        const SKP_DATABASE = {
+            "Penata Layanan Operasional": [
+                {
+                    rhkPimpinan: "Meningkatnya kualitas dan ketepatan waktu layanan operasional teknis unit kerja",
+                    pegawaiList: [
+                        {
+                            rhkPegawai: "Terlaksananya fasilitasi, verifikasi, dan penyelesaian layanan operasional harian sesuai SOP",
+                            satuanDefault: "Layanan",
+                            targetDefault: 120,
+                            ikiByAspek: {
+                                "Kuantitas": [
+                                    "Jumlah layanan operasional yang diproses dan diselesaikan",
+                                    "Jumlah berkas permohonan layanan yang terverifikasi lengkap",
+                                    "Jumlah pengguna layanan yang terfasilitasi dengan baik",
+                                    "Jumlah tiket/permintaan layanan teknis yang ditindaklanjuti",
+                                    "Jumlah register layanan operasional yang tercatat mutakhir"
+                                ],
+                                "Kualitas": [
+                                    "Persentase layanan operasional yang memenuhi standar mutu/SOP",
+                                    "Persentase kepuasan penerima layanan operasional",
+                                    "Persentase berkas layanan yang bebas dari kesalahan administrasi",
+                                    "Tingkat akurasi verifikasi dokumen permohonan layanan",
+                                    "Persentase keluhan layanan yang diselesaikan tuntas"
+                                ],
+                                "Waktu": [
+                                    "Rata-rata ketepatan waktu penyelesaian layanan operasional (bulan)",
+                                    "Persentase layanan yang selesai tepat waktu sesuai SLA",
+                                    "Rata-rata waktu respon awal terhadap permohonan layanan (hari)",
+                                    "Ketepatan waktu rekapitulasi capaian layanan bulanan (bulan)",
+                                    "Persentase perpanjangan waktu layanan yang berhasil dihindari"
+                                ],
+                                "Biaya": [
+                                    "Persentase efisiensi anggaran pelaksanaan layanan operasional",
+                                    "Persentase penghematan biaya bahan habis pakai layanan",
+                                    "Rasio realisasi anggaran layanan terhadap pagu yang ditetapkan",
+                                    "Efisiensi biaya koordinasi dan distribusi layanan operasional",
+                                    "Persentase penurunan biaya koreksi/perbaikan berkas layanan"
+                                ]
+                            }
+                        },
+                        {
+                            rhkPegawai: "Tersusunnya laporan evaluasi dan pemantauan kinerja layanan operasional berkala",
+                            satuanDefault: "Laporan",
+                            targetDefault: 12,
+                            ikiByAspek: {
+                                "Kuantitas": [
+                                    "Jumlah laporan evaluasi layanan operasional yang disusun",
+                                    "Jumlah dokumen monitoring pelaksanaan layanan bulanan",
+                                    "Jumlah rekapitulasi kendala dan solusi operasional",
+                                    "Jumlah rekomendasi perbaikan layanan yang disampaikan",
+                                    "Jumlah data capaian layanan yang divalidasi per periode"
+                                ],
+                                "Kualitas": [
+                                    "Persentase kesesuaian laporan evaluasi dengan data aktual dan format baku",
+                                    "Tingkat akurasi analisis kendala layanan pada laporan",
+                                    "Persentase rekomendasi perbaikan yang ditindaklanjuti pimpinan",
+                                    "Kelengkapan dokumen pendukung pada setiap laporan evaluasi",
+                                    "Persentase validitas data kinerja layanan operasional"
+                                ],
+                                "Waktu": [
+                                    "Ketepatan waktu penyampaian laporan evaluasi setiap periode (bulan)",
+                                    "Rata-rata waktu penyusunan laporan pasca akhir bulan (hari)",
+                                    "Ketepatan waktu pemutakhiran dashboard monitoring layanan",
+                                    "Ketepatan waktu pengiriman laporan tindak lanjut evaluasi",
+                                    "Persentase laporan berkala yang terbit sebelum tenggat waktu"
+                                ],
+                                "Biaya": [
+                                    "Efisiensi biaya penyusunan dan distribusi laporan evaluasi",
+                                    "Persentase penghematan biaya cetak melalui pelaporan digital",
+                                    "Rasio biaya kegiatan monitoring terhadap target anggaran",
+                                    "Efisiensi penggunaan sumber daya dalam evaluasi layanan",
+                                    "Optimalisasi biaya rapat pembahasan hasil evaluasi layanan"
+                                ]
+                            }
+                        },
+                        {
+                            rhkPegawai: "Terkelolanya koordinasi teknis lintas unit dalam mendukung kelancaran layanan operasional",
+                            satuanDefault: "Kegiatan",
+                            targetDefault: 24,
+                            ikiByAspek: {
+                                "Kuantitas": [
+                                    "Jumlah rapat koordinasi teknis layanan operasional yang dilaksanakan",
+                                    "Jumlah notulensi dan kesepakatan tindak lanjut koordinasi",
+                                    "Jumlah isu operasional lintas unit yang berhasil disinkronkan",
+                                    "Jumlah unit kerja yang terkoordinasi dalam pelaksanaan SOP",
+                                    "Jumlah laporan hasil koordinasi teknis bulanan"
+                                ],
+                                "Kualitas": [
+                                    "Persentase kesepakatan koordinasi yang terlaksana sesuai jadwal",
+                                    "Tingkat kepuasan unit mitra terhadap koordinasi teknis",
+                                    "Persentase kejelasan informasi hasil koordinasi yang didistribusikan",
+                                    "Kualitas penyelesaian masalah operasional bersama lintas unit",
+                                    "Persentase kesesuaian tindak lanjut dengan arahan pimpinan"
+                                ],
+                                "Waktu": [
+                                    "Ketepatan waktu pelaksanaan rapat koordinasi rutin (bulan)",
+                                    "Rata-rata waktu distribusi notulensi pasca rapat (hari)",
+                                    "Ketepatan waktu respon permintaan koordinasi dari unit lain",
+                                    "Kecepatan penyelesaian hambatan layanan lintas unit (hari)",
+                                    "Persentase jadwal koordinasi yang terlaksana tepat waktu"
+                                ],
+                                "Biaya": [
+                                    "Efisiensi anggaran pelaksanaan rapat koordinasi teknis",
+                                    "Penghematan biaya operasional melalui koordinasi daring",
+                                    "Rasio realisasi biaya fasilitasi koordinasi terhadap pagu",
+                                    "Efisiensi penggunaan ATK dan konsumsi rapat koordinasi",
+                                    "Optimalisasi anggaran perjalanan dinas terkait koordinasi"
+                                ]
+                            }
+                        },
+                        {
+                            rhkPegawai: "Terlaksananya sosialisasi dan edukasi prosedur layanan operasional kepada pemangku kepentingan",
+                            satuanDefault: "Kegiatan",
+                            targetDefault: 6,
+                            ikiByAspek: {
+                                "Kuantitas": [
+                                    "Jumlah kegiatan sosialisasi prosedur layanan yang dilaksanakan",
+                                    "Jumlah media informasi/panduan layanan yang disusun",
+                                    "Jumlah peserta yang mengikuti edukasi prosedur layanan",
+                                    "Jumlah materi paparan layanan operasional yang diperbarui",
+                                    "Jumlah sesi konsultasi teknis layanan yang dibuka"
+                                ],
+                                "Kualitas": [
+                                    "Persentase peningkatan pemahaman peserta terhadap prosedur layanan",
+                                    "Persentase kesesuaian materi sosialisasi dengan regulasi terbaru",
+                                    "Tingkat keterbacaan dan kejelasan media panduan layanan",
+                                    "Persentase kepuasan peserta terhadap pelaksanaan sosialisasi",
+                                    "Persentase penurunan kesalahan pengajuan layanan pasca edukasi"
+                                ],
+                                "Waktu": [
+                                    "Ketepatan waktu pelaksanaan sosialisasi sesuai rencana tahunan (bulan)",
+                                    "Ketepatan waktu pembaruan media informasi layanan",
+                                    "Kecepatan respon pertanyaan peserta pada sesi konsultasi",
+                                    "Ketepatan waktu penyampaian laporan kegiatan sosialisasi (hari)",
+                                    "Persentase jadwal edukasi yang selesai sesuai target waktu"
+                                ],
+                                "Biaya": [
+                                    "Efisiensi biaya penyelenggaraan kegiatan sosialisasi",
+                                    "Penghematan biaya cetak melalui media informasi digital",
+                                    "Rasio biaya per peserta sosialisasi terhadap standar biaya",
+                                    "Efisiensi anggaran publikasi panduan layanan operasional",
+                                    "Optimalisasi penggunaan fasilitas internal untuk sosialisasi"
+                                ]
+                            }
+                        },
+                        {
+                            rhkPegawai: "Terkelolanya dokumen standar operasional prosedur (SOP) dan pedoman teknis layanan",
+                            satuanDefault: "Dokumen",
+                            targetDefault: 5,
+                            ikiByAspek: {
+                                "Kuantitas": [
+                                    "Jumlah dokumen SOP/pedoman teknis yang disusun atau diperbarui",
+                                    "Jumlah alur proses bisnis layanan yang dipetakan",
+                                    "Jumlah instrumen pengendalian mutu layanan yang dibuat",
+                                    "Jumlah berita acara reviu dan validasi SOP",
+                                    "Jumlah arsip SOP aktif yang terdokumentasi rapi"
+                                ],
+                                "Kualitas": [
+                                    "Persentase dokumen SOP yang telah divalidasi dan diterapkan",
+                                    "Tingkat kesesuaian SOP dengan regulasi dan kebijakan instansi",
+                                    "Persentase kemudahan penerapan SOP oleh pelaksana layanan",
+                                    "Kelengkapan komponen standar pada setiap dokumen SOP",
+                                    "Persentase penurunan deviasi pelaksanaan kerja setelah revisi SOP"
+                                ],
+                                "Waktu": [
+                                    "Waktu penyelesaian pemutakhiran dokumen SOP layanan (bulan)",
+                                    "Ketepatan waktu reviu berkala dokumen pedoman teknis",
+                                    "Kecepatan distribusi SOP baru ke seluruh pelaksana (hari)",
+                                    "Ketepatan waktu pengesahan dokumen SOP oleh pimpinan",
+                                    "Persentase tahapan penyusunan SOP yang sesuai linimasa"
+                                ],
+                                "Biaya": [
+                                    "Efisiensi anggaran penyusunan dan reviu pedoman teknis",
+                                    "Penghematan biaya penggandaan melalui distribusi SOP digital",
+                                    "Rasio realisasi biaya penyusunan SOP terhadap pagu anggaran",
+                                    "Efisiensi biaya fasilitasi rapat pembahasan SOP",
+                                    "Optimalisasi sumber daya internal dalam penyusunan SOP"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    rhkPimpinan: "Terwujudnya tata kelola administrasi dan dokumentasi operasional yang tertib",
+                    pegawaiList: [
+                        {
+                            rhkPegawai: "Terkelolanya arsip dan dokumentasi operasional layanan secara tertib dan mudah diakses",
+                            satuanDefault: "Dokumen",
+                            targetDefault: 120,
+                            ikiByAspek: {
+                                "Kuantitas": ["Jumlah dokumen operasional yang diarsipkan", "Jumlah berkas layanan yang didigitalisasi", "Jumlah indeks arsip operasional yang diperbarui", "Jumlah boks arsip yang tertata sesuai klasifikasi", "Jumlah daftar arsip aktif yang tersusun"],
+                                "Kualitas": ["Persentase arsip yang mudah ditemukan kembali", "Tingkat kesesuaian klasifikasi arsip dengan tata kearsipan", "Persentase kelengkapan berkas pada setiap folder digital", "Tingkat keamanan penyimpanan dokumen operasional", "Persentase arsip bebas dari kerusakan fisik/digital"],
+                                "Waktu": ["Ketepatan waktu pengarsipan dokumen harian (hari)", "Waktu pencarian kembali arsip saat dibutuhkan (menit)", "Ketepatan waktu pemutakhiran daftar arsip (bulan)", "Kecepatan proses alih media dokumen operasional", "Persentase jadwal retensi arsip yang tepat waktu"],
+                                "Biaya": ["Efisiensi biaya ruang dan perlengkapan penyimpanan arsip", "Penghematan kertas melalui digitalisasi dokumen", "Rasio biaya pemeliharaan arsip terhadap anggaran", "Efisiensi biaya pembelian map/boks arsip", "Optimalisasi biaya operasional pengelolaan arsip"]
+                            }
+                        }
+                    ]
+                },
+                {
+                    rhkPimpinan: "Meningkatnya kualitas penanganan pengaduan dan tindak lanjut layanan teknis",
+                    pegawaiList: [
+                        {
+                            rhkPegawai: "Terlaksananya pencatatan, verifikasi, dan tindak lanjut pengaduan layanan operasional",
+                            satuanDefault: "Layanan",
+                            targetDefault: 60,
+                            ikiByAspek: {
+                                "Kuantitas": ["Jumlah pengaduan layanan yang diterima dan dicatat", "Jumlah pengaduan yang diverifikasi dan ditindaklanjuti", "Jumlah umpan balik penyelesaian yang dikirim ke pelapor", "Jumlah laporan rekapitulasi pengaduan bulanan", "Jumlah kategori keluhan yang dipetakan untuk perbaikan"],
+                                "Kualitas": ["Persentase pengaduan yang selesai dengan solusi tepat", "Tingkat kepuasan pelapor terhadap penanganan keluhan", "Persentase akurasi pencatatan kronologi pengaduan", "Kualitas koordinasi penyelesaian pengaduan kompleks", "Persentase penurunan pengaduan berulang"],
+                                "Waktu": ["Rata-rata waktu respon awal pengaduan (hari)", "Ketepatan waktu penyelesaian pengaduan sesuai SLA", "Ketepatan waktu penyampaian laporan pengaduan (bulan)", "Kecepatan eskalasi pengaduan ke pejabat berwenang", "Persentase pengaduan selesai tanpa melewati tenggat"],
+                                "Biaya": ["Efisiensi biaya operasional layanan pengaduan", "Optimalisasi kanal pengaduan digital untuk hemat biaya", "Rasio biaya penanganan keluhan terhadap pagu", "Efisiensi biaya komunikasi tindak lanjut pelapor", "Penghematan biaya koreksi akibat keluhan layanan"]
+                            }
+                        }
+                    ]
+                },
+                {
+                    rhkPimpinan: "Tersedianya dukungan data dan pelaporan operasional yang akurat dan tepat waktu",
+                    pegawaiList: [
+                        {
+                            rhkPegawai: "Tersusunnya rekapitulasi data operasional harian dan bulanan unit kerja",
+                            satuanDefault: "Laporan",
+                            targetDefault: 12,
+                            ikiByAspek: {
+                                "Kuantitas": ["Jumlah laporan rekapitulasi operasional bulanan", "Jumlah tabel data kinerja yang diperbarui", "Jumlah infografis capaian layanan yang disusun", "Jumlah dataset operasional yang tervalidasi", "Jumlah bahan paparan capaian layanan untuk pimpinan"],
+                                "Kualitas": ["Persentase akurasi data operasional dalam laporan", "Tingkat kesesuaian format laporan dengan standar instansi", "Persentase kelengkapan indikator pada setiap laporan", "Keterbacaan visualisasi data operasional", "Persentase data yang bebas dari duplikasi/anomali"],
+                                "Waktu": ["Ketepatan waktu penyampaian laporan bulanan (bulan)", "Kecepatan pembaruan data harian operasional", "Ketepatan waktu pemenuhan permintaan data pimpinan (hari)", "Persentase laporan triwulanan terbit tepat waktu", "Kecepatan koreksi jika ditemukan revisi data"],
+                                "Biaya": ["Efisiensi biaya pengolahan dan penyajian data", "Penghematan biaya cetak laporan dengan format digital", "Optimalisasi aplikasi internal untuk rekapitulasi data", "Rasio biaya pelaporan terhadap total anggaran unit", "Efisiensi waktu dan biaya kompilasi data"]
+                            }
+                        }
+                    ]
+                },
+                {
+                    rhkPimpinan: "Terwujudnya peningkatan kapasitas dan inovasi layanan operasional berkelanjutan",
+                    pegawaiList: [
+                        {
+                            rhkPegawai: "Tersusunnya usulan inovasi atau penyederhanaan proses layanan operasional",
+                            satuanDefault: "Dokumen",
+                            targetDefault: 5,
+                            ikiByAspek: {
+                                "Kuantitas": ["Jumlah usulan inovasi proses layanan yang disusun", "Jumlah kajian singkat penyederhanaan alur kerja", "Jumlah prototipe formulir/template layanan baru", "Jumlah sesi uji coba perbaikan layanan", "Jumlah laporan dampak implementasi inovasi layanan"],
+                                "Kualitas": ["Persentase usulan inovasi yang disetujui pimpinan", "Tingkat kemudahan penggunaan inovasi oleh pegawai", "Persentase efisiensi waktu yang dihasilkan dari inovasi", "Kesesuaian inovasi dengan kebutuhan pengguna layanan", "Tingkat keberlanjutan penerapan inovasi layanan"],
+                                "Waktu": ["Ketepatan waktu penyusunan kajian inovasi (bulan)", "Kecepatan pelaksanaan uji coba perbaikan layanan", "Ketepatan waktu evaluasi hasil implementasi inovasi", "Persentase tahapan pengembangan inovasi sesuai jadwal", "Waktu adaptasi pengguna terhadap alur layanan baru"],
+                                "Biaya": ["Efisiensi biaya yang dicapai dari inovasi layanan", "Rasio biaya pengembangan inovasi terhadap anggaran", "Penghematan sumber daya operasional pasca inovasi", "Optimalisasi perangkat eksisting tanpa belanja baru", "Persentase penurunan biaya proses layanan per unit"]
+                            }
+                        }
+                    ]
+                }
+            ],
+            "Pengadministrasi Perkantoran": [
+                {
+                    rhkPimpinan: "Terwujudnya tertib administrasi persuratan, kearsipan, dan layanan perkantoran",
+                    pegawaiList: [
+                        {
+                            rhkPegawai: "Terlaksananya pengelolaan, pencatatan, dan pendistribusian surat masuk dan surat keluar",
+                            satuanDefault: "Berkas",
+                            targetDefault: 400,
+                            ikiByAspek: {
+                                "Kuantitas": [
+                                    "Jumlah surat masuk dan keluar yang dicatat, diagendakan, dan didistribusikan",
+                                    "Jumlah naskah dinas yang disiapkan sesuai tata naskah",
+                                    "Jumlah lembar disposisi pimpinan yang ditindaklanjuti",
+                                    "Jumlah buku agenda persuratan yang diperbarui rutin",
+                                    "Jumlah ekspedisi pengiriman surat yang terdokumentasi"
+                                ],
+                                "Kualitas": [
+                                    "Persentase ketepatan pengagendaan dan distribusi surat tanpa salah tujuan",
+                                    "Tingkat kesesuaian format naskah dinas dengan aturan",
+                                    "Persentase keutuhan dan kerahasiaan surat selama distribusi",
+                                    "Tingkat keterbacaan pencatatan agenda surat",
+                                    "Persentase surat keluar yang bebas dari koreksi redaksi"
+                                ],
+                                "Waktu": [
+                                    "Ketepatan waktu distribusi surat masuk/keluar sesuai jadwal (bulan)",
+                                    "Rata-rata waktu pencatatan surat masuk sejak diterima (hari)",
+                                    "Kecepatan penerusan disposisi pimpinan ke unit terkait",
+                                    "Ketepatan waktu pengiriman surat prioritas/segera",
+                                    "Persentase rekapitulasi surat bulanan selesai tepat waktu"
+                                ],
+                                "Biaya": [
+                                    "Efisiensi penggunaan ATK dan biaya pengiriman surat",
+                                    "Persentase penghematan biaya kurir melalui persuratan elektronik",
+                                    "Rasio realisasi biaya ekspedisi terhadap pagu anggaran",
+                                    "Efisiensi biaya penggandaan dan pencetakan naskah dinas",
+                                    "Optimalisasi penggunaan perangko/meterai dan amplop"
+                                ]
+                            }
+                        },
+                        {
+                            rhkPegawai: "Terlaksananya penataan, klasifikasi, dan digitalisasi arsip dinamis perkantoran",
+                            satuanDefault: "Dokumen",
+                            targetDefault: 240,
+                            ikiByAspek: {
+                                "Kuantitas": ["Jumlah dokumen/berkas arsip yang ditata dan didigitalisasi", "Jumlah folder arsip elektronik yang terstruktur", "Jumlah boks arsip yang diberi label kode klasifikasi", "Jumlah daftar pertelaan arsip yang disusun", "Jumlah arsip inaktif yang diusulkan pemindahan/penyusutan"],
+                                "Kualitas": ["Persentase arsip yang terindeks dengan benar dan mudah ditemukan", "Tingkat kesesuaian penamaan file digital dengan pedoman", "Persentase arsip hasil pindai (scan) yang jelas dan terbaca", "Tingkat keamanan dan backup file arsip digital", "Persentase kepatuhan penyimpanan arsip terhadap SOP"],
+                                "Waktu": ["Waktu pelaksanaan penataan dan alih media arsip (bulan)", "Kecepatan penemuan kembali arsip saat diminta (menit)", "Ketepatan waktu pelaksanaan backup arsip digital rutin", "Ketepatan waktu pelaporan kondisi kearsipan triwulanan", "Persentase target digitalisasi selesai sesuai linimasa"],
+                                "Biaya": ["Efisiensi biaya penyimpanan dan pemeliharaan arsip", "Penghematan biaya pembelian lemari/boks arsip baru", "Rasio biaya bahan kearsipan terhadap pagu anggaran", "Efisiensi biaya penggunaan kertas melalui arsip digital", "Optimalisasi perangkat scanner internal unit kerja"]
+                            }
+                        },
+                        {
+                            rhkPegawai: "Tersusunnya notulensi, daftar hadir, dan administrasi pelaksanaan rapat/kegiatan dinas",
+                            satuanDefault: "Kegiatan",
+                            targetDefault: 24,
+                            ikiByAspek: {
+                                "Kuantitas": ["Jumlah kegiatan rapat/koordinasi yang difasilitasi administrasinya", "Jumlah laporan/notulensi rapat yang diselesaikan", "Jumlah undangan rapat dinas yang diterbitkan", "Jumlah daftar hadir peserta kegiatan yang terdokumentasi", "Jumlah berkas SPJ/administrasi kegiatan yang dilengkapi"],
+                                "Kualitas": ["Persentase kelengkapan dokumen pertanggungjawaban kegiatan", "Tingkat kejelasan dan akurasi isi notulensi rapat", "Persentase kesesuaian undangan dengan agenda kegiatan", "Kerapian pengarsipan dokumentasi foto dan daftar hadir", "Persentase SPJ kegiatan yang lolos verifikasi tanpa revisi"],
+                                "Waktu": ["Ketepatan waktu penyelesaian notulensi pasca kegiatan (hari)", "Ketepatan waktu pengiriman undangan sebelum rapat", "Kecepatan penyusunan berkas administrasi pasca kegiatan", "Ketepatan waktu distribusi hasil rapat ke peserta", "Persentase jadwal fasilitasi rapat yang siap tepat waktu"],
+                                "Biaya": ["Efisiensi belanja operasional kegiatan rapat", "Optimalisasi anggaran konsumsi dan penggandaan materi", "Rasio realisasi biaya kegiatan terhadap RAB yang disetujui", "Penghematan biaya cetak materi dengan tautan digital", "Efisiensi penggunaan perlengkapan ruang rapat"]
+                            }
+                        },
+                        {
+                            rhkPegawai: "Terkelolanya administrasi kepegawaian, absensi, dan cuti pegawai di unit kerja",
+                            satuanDefault: "Dokumen",
+                            targetDefault: 60,
+                            ikiByAspek: {
+                                "Kuantitas": ["Jumlah usulan cuti, izin, dan surat tugas yang diproses", "Jumlah rekapitulasi absensi pegawai bulanan yang disusun", "Jumlah berkas pembaharuan data kepegawaian yang diverifikasi", "Jumlah surat keterangan kepegawaian yang disiapkan", "Jumlah arsip file kepegawaian internal yang dimutakhirkan"],
+                                "Kualitas": ["Persentase akurasi rekapitulasi absensi dan jam kerja", "Persentase berkas administrasi kepegawaian yang lengkap", "Tingkat kerahasiaan penyimpanan dokumen kepegawaian", "Persentase kesesuaian surat tugas dengan ketentuan berlaku", "Persentase dokumen kepegawaian bebas kesalahan data"],
+                                "Waktu": ["Ketepatan waktu pengiriman rekap absensi bulanan (bulan)", "Kecepatan pemrosesan pengajuan cuti/izin pegawai (hari)", "Ketepatan waktu pembuatan surat tugas mendadak", "Ketepatan waktu pemutakhiran daftar urut pegawai", "Persentase usulan kepegawaian terkirim sebelum tenggat"],
+                                "Biaya": ["Efisiensi biaya administrasi dan cetak berkas kepegawaian", "Penghematan ATK melalui pengajuan cuti/izin elektronik", "Optimalisasi biaya pengiriman dokumen ke bagian SDM", "Rasio biaya pengelolaan administrasi unit terhadap pagu", "Efisiensi sumber daya dalam pencatatan kehadiran"]
+                            }
+                        },
+                        {
+                            rhkPegawai: "Terkelolanya pencatatan kebutuhan, penerimaan, dan distribusi alat tulis kantor (ATK)",
+                            satuanDefault: "Paket",
+                            targetDefault: 12,
+                            ikiByAspek: {
+                                "Kuantitas": ["Jumlah laporan stok dan mutasi barang persediaan ATK", "Jumlah daftar usulan kebutuhan ATK periodik yang disusun", "Jumlah bukti tanda terima distribusi ATK ke pegawai", "Jumlah pemeriksaan fisik stok ATK (stock opname) bulanan", "Jumlah paket perlengkapan kerja yang terdistribusi"],
+                                "Kualitas": ["Persentase kesesuaian fisik stok ATK dengan buku persediaan", "Persentase ketepatan pemenuhan permintaan ATK sesuai kebutuhan", "Tingkat kerapian penyimpanan barang persediaan di gudang", "Persentase kelengkapan bukti serah terima barang", "Persentase barang persediaan dalam kondisi baik/layak pakai"],
+                                "Waktu": ["Ketepatan waktu penyampaian laporan mutasi ATK (bulan)", "Kecepatan pelayanan permintaan ATK mendesak (hari)", "Ketepatan waktu pengajuan pengadaan ATK sebelum stok habis", "Ketepatan waktu pelaksanaan stock opname berkala", "Persentase jadwal distribusi ATK rutin tepat waktu"],
+                                "Biaya": ["Persentase efisiensi pemakaian ATK dan bahan habis pakai", "Penghematan biaya pembelian melalui perencanaan tepat", "Rasio realisasi belanja ATK terhadap pagu tahunan", "Persentase penurunan barang persediaan yang kedaluwarsa/rusak", "Optimalisasi sisa stok ATK antar periode anggaran"]
+                            }
+                        }
+                    ]
+                }
+            ],
+            "Operator Layanan Operasional": [
+                {
+                    rhkPimpinan: "Terjaminnya kelancaran operasional sistem, perangkat, dan pelayanan teknis harian",
+                    pegawaiList: [
+                        {
+                            rhkPegawai: "Terlaksananya pengoperasian dan pemantauan sistem/aplikasi layanan operasional secara rutin",
+                            satuanDefault: "Layanan",
+                            targetDefault: 240,
+                            ikiByAspek: {
+                                "Kuantitas": ["Jumlah transaksi/layanan yang diproses melalui sistem operasional", "Jumlah sesi pemantauan perangkat/sistem harian", "Jumlah akun/akses layanan yang dikelola", "Jumlah output dokumen/cetak operasional yang dihasilkan", "Jumlah backup data operasional harian yang dilakukan"],
+                                "Kualitas": ["Persentase keberhasilan pemrosesan layanan tanpa kendala teknis", "Tingkat akurasi input data operasional harian", "Persentase stabilitas operasional sistem selama jam kerja", "Tingkat kepuasan pengguna layanan terhadap kecepatan operator", "Persentase output dokumen yang sesuai spesifikasi"],
+                                "Waktu": ["Persentase kesiapan operasional sistem selama jam layanan (bulan)", "Rata-rata waktu pemrosesan setiap transaksi layanan (menit)", "Ketepatan waktu pelaksanaan backup data harian", "Kecepatan respon saat terjadi gangguan sistem ringan", "Ketepatan waktu buka dan tutup operasional layanan harian"],
+                                "Biaya": ["Efisiensi biaya operasional perangkat layanan", "Penghematan penggunaan listrik dan bahan cetak operasional", "Rasio realisasi biaya operasional terhadap pagu", "Optimalisasi perangkat eksisting tanpa sewa tambahan", "Penurunan biaya perbaikan akibat pemantauan rutin"]
+                            }
+                        }
+                    ]
+                }
+            ],
+            "Pengolah Data dan Informasi": [
+                {
+                    rhkPimpinan: "Tersedianya data dan informasi kinerja yang akurat, mutakhir, dan siap pakai",
+                    pegawaiList: [
+                        {
+                            rhkPegawai: "Terlaksananya pengumpulan, verifikasi, dan pengolahan data menjadi informasi terstruktur",
+                            satuanDefault: "Dokumen",
+                            targetDefault: 24,
+                            ikiByAspek: {
+                                "Kuantitas": ["Jumlah dataset atau dokumen hasil pengolahan data yang dihasilkan", "Jumlah tabel/rekapitulasi data yang diverifikasi dan diperbarui", "Jumlah sumber data yang dikompilasi dan dibersihkan", "Jumlah metadata dan kamus data yang disusun", "Jumlah permintaan data resmi yang dipenuhi"],
+                                "Kualitas": ["Persentase akurasi dan validitas data setelah proses verifikasi", "Persentase data yang memenuhi standar satu data instansi", "Persentase dataset bebas dari duplikasi dan data kosong", "Tingkat kepuasan pengguna informasi terhadap kualitas data", "Persentase konsistensi data antar periode pelaporan"],
+                                "Waktu": ["Ketepatan waktu pemutakhiran data dan informasi (bulan)", "Rata-rata waktu pemenuhan permintaan data pimpinan (hari)", "Kecepatan proses pembersihan dan validasi data mentah", "Ketepatan waktu publikasi dataset periodik", "Persentase kompilasi data selesai sebelum tenggat"],
+                                "Biaya": ["Efisiensi biaya pengumpulan dan pengolahan data", "Penghematan biaya melalui otomasi/skrip pengolahan data", "Rasio realisasi anggaran pengelolaan data terhadap pagu", "Efisiensi biaya lisensi dan perangkat lunak pengolah data", "Optimalisasi sumber daya internal tanpa pihak ketiga"]
+                            }
+                        }
+                    ]
+                }
+            ],
+            "Teknisi Sarana dan Prasarana": [
+                {
+                    rhkPimpinan: "Terjaminnya keandalan, keamanan, dan kesiapan sarana prasarana kerja",
+                    pegawaiList: [
+                        {
+                            rhkPegawai: "Terlaksananya pemeriksaan, pemeliharaan rutin, dan perbaikan sarana prasarana kantor",
+                            satuanDefault: "Unit",
+                            targetDefault: 48,
+                            ikiByAspek: {
+                                "Kuantitas": ["Jumlah unit sarana prasarana yang dilakukan pemeliharaan/perbaikan", "Jumlah inspeksi berkala fasilitas gedung dan peralatan", "Jumlah instalasi kelistrikan/air/AC yang diservis rutin", "Jumlah laporan kerusakan yang ditindaklanjuti", "Jumlah checklist pemeliharaan berkala yang terisi"],
+                                "Kualitas": ["Persentase sarana prasarana dalam kondisi baik dan siap pakai", "Persentase perbaikan yang tuntas tanpa kerusakan berulang", "Tingkat keamanan instalasi listrik dan mekanikal", "Persentase kepuasan pegawai terhadap kenyamanan ruang kerja", "Kesesuaian hasil perbaikan dengan standar teknis"],
+                                "Waktu": ["Rata-rata waktu respon penanganan laporan kerusakan (hari)", "Ketepatan waktu jadwal pemeliharaan berkala (bulan)", "Kecepatan penyelesaian perbaikan darurat (jam)", "Ketepatan waktu pelaksanaan servis rutin vendor", "Persentase pekerjaan pemeliharaan selesai sesuai jadwal"],
+                                "Biaya": ["Persentase efisiensi biaya suku cadang dan pemeliharaan", "Penghematan biaya melalui perbaikan mandiri (swakelola)", "Rasio realisasi anggaran pemeliharaan terhadap pagu", "Optimalisasi usia pakai peralatan kantor", "Penurunan biaya perbaikan besar akibat deteksi dini"]
+                            }
+                        }
+                    ]
+                }
+            ]
+        };
+
+        // ============================================================
+        // STATE & STORAGE
+        // ============================================================
+        const STORAGE_KEY = 'panduan_rhk_asn_digital_v2';
+        const DB_URL_KEY = 'skp_github_raw_url';
+        const DEFAULT_GITHUB_URL = 'https://raw.githubusercontent.com/MrSoe94/DatabaseRHK/main/skp-database.json';
+        let SKP_DATA_ACTIVE = SKP_DATABASE;
+
+        let appState = {
+            mode: 'trajektori', // 'trajektori' | 'non-trajektori'
+            jabatan: 'Penata Layanan Operasional',
+            pola: 'linear', // 'linear' | 'akselerasi' | 'frontloaded' | 'manual'
+            editingId: null,
+            items: []
+        };
+
+        const DEFAULT_SAMPLE_ITEMS = [
+            {
+                id: 101,
+                jenis: 'Utama',
+                mode: 'trajektori',
+                jabatan: 'Penata Layanan Operasional',
+                rhkPimpinan: 'Meningkatnya kualitas dan ketepatan waktu layanan operasional teknis unit kerja',
+                rhkPegawai: 'Terlaksananya fasilitasi, verifikasi, dan penyelesaian layanan operasional harian sesuai SOP',
+                aspek: 'Kuantitas',
+                iki: 'Jumlah layanan operasional yang diproses dan diselesaikan',
+                satuan: 'Layanan',
+                targetTahunan: 120,
+                pola: 'linear',
+                tw1: 30, tw2: 60, tw3: 90, tw4: 120
+            },
+            {
+                id: 102,
+                jenis: 'Utama',
+                mode: 'trajektori',
+                jabatan: 'Penata Layanan Operasional',
+                rhkPimpinan: 'Meningkatnya kualitas dan ketepatan waktu layanan operasional teknis unit kerja',
+                rhkPegawai: 'Tersusunnya laporan evaluasi dan pemantauan kinerja layanan operasional berkala',
+                aspek: 'Kuantitas',
+                iki: 'Jumlah laporan evaluasi layanan operasional yang disusun',
+                satuan: 'Laporan',
+                targetTahunan: 12,
+                pola: 'linear',
+                tw1: 3, tw2: 6, tw3: 9, tw4: 12
+            },
+            {
+                id: 103,
+                jenis: 'Utama',
+                mode: 'non-trajektori',
+                jabatan: 'Penata Layanan Operasional',
+                rhkPimpinan: 'Meningkatnya kualitas dan ketepatan waktu layanan operasional teknis unit kerja',
+                rhkPegawai: 'Terlaksananya fasilitasi, verifikasi, dan penyelesaian layanan operasional harian sesuai SOP',
+                aspek: 'Kualitas',
+                iki: 'Persentase layanan operasional yang memenuhi standar mutu/SOP',
+                satuan: '%',
+                targetTahunan: 95,
+                pola: 'manual',
+                tw1: 95, tw2: 95, tw3: 95, tw4: 95
+            }
+        ];
+
+        // ============================================================
+        // INITIALIZATION
+        // ============================================================
+        window.onload = async function () {
+            loadState();
+            applyModeUI();
+            await loadExternalDatabase();
+            populateJabatanFilter();
+            populateRhkPimpinanDropdown();
+            setPola(appState.pola, false);
+            renderTable();
+        };
+
+        function loadState() {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+                try {
+                    const parsed = JSON.parse(raw);
+                    appState.mode = parsed.mode || 'trajektori';
+                    appState.jabatan = parsed.jabatan || 'Penata Layanan Operasional';
+                    appState.pola = parsed.pola || 'linear';
+                    appState.items = Array.isArray(parsed.items) ? parsed.items : JSON.parse(JSON.stringify(DEFAULT_SAMPLE_ITEMS));
+                } catch (e) {
+                    appState.items = JSON.parse(JSON.stringify(DEFAULT_SAMPLE_ITEMS));
+                }
+            } else {
+                appState.items = JSON.parse(JSON.stringify(DEFAULT_SAMPLE_ITEMS));
+            }
+        }
+
+        function saveState() {
+            const toSave = {
+                mode: appState.mode,
+                jabatan: appState.jabatan,
+                pola: appState.pola,
+                items: appState.items
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+        }
+
+        // ============================================================
+        // GITHUB RAW DATABASE LOADER
+        // ============================================================
+        function updateDbBadge(isGithub) {
+            const badge = document.getElementById('db-source-badge');
+            if (!badge) return;
+            if (isGithub) {
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-blue-500"></span> Database GitHub Raw Aktif`;
+            } else {
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Database Lokal Aktif`;
+            }
+        }
+
+        async function loadExternalDatabase(customUrl = null) {
+            let url = (customUrl || localStorage.getItem(DB_URL_KEY) || DEFAULT_GITHUB_URL).trim();
+            if (!url) {
+                SKP_DATA_ACTIVE = SKP_DATABASE;
+                updateDbBadge(false);
+                return;
+            }
+
+            // Otomatis ubah URL github.com/.../blob/... menjadi raw.githubusercontent.com/...
+            if (url.includes('github.com') && url.includes('/blob/')) {
+                url = url
+                    .replace('https://github.com/', 'https://raw.githubusercontent.com/')
+                    .replace('/blob/', '/');
+            }
+            // Normalisasi format /refs/heads/ agar selalu rapi
+            if (url.includes('/refs/heads/')) {
+                url = url.replace('/refs/heads/', '/');
+            }
+            localStorage.setItem(DB_URL_KEY, url);
+
+            try {
+                // Gunakan query timestamp agar bebas cache tanpa memicu CORS preflight
+                const fetchUrl = url + (url.includes('?') ? '&' : '?') + 't=' + Date.now();
+                const res = await fetch(fetchUrl);
+                if (!res.ok) throw new Error('HTTP ' + res.status + ' (Pastikan Repo Public & URL benar)');
+                
+                const text = await res.text();
+                const json = JSON.parse(text);
+
+                if (typeof json === 'object' && json !== null && Object.keys(json).length > 0) {
+                    SKP_DATA_ACTIVE = json;
+                    populateJabatanFilter();
+                    populateRhkPimpinanDropdown();
+                    updateDbBadge(true);
+                    showToast('Database GitHub Raw berhasil dimuat!', 'success');
+                } else {
+                    throw new Error('Format JSON kosong atau tidak sesuai.');
+                }
+            } catch (err) {
+                console.warn('Gagal memuat GitHub Raw JSON:', err);
+                SKP_DATA_ACTIVE = SKP_DATABASE;
+                updateDbBadge(false);
+                showToast('Gagal: ' + err.message, 'error');
+            }
+        }
+
+        function populateJabatanFilter() {
+            const select = document.getElementById('jabatan-filter');
+            const keys = Object.keys(SKP_DATA_ACTIVE);
+            select.innerHTML = keys.map(k => `<option value="${k}">${k}</option>`).join('');
+            if (keys.includes(appState.jabatan)) {
+                select.value = appState.jabatan;
+            } else if (keys.length > 0) {
+                appState.jabatan = keys[0];
+                select.value = keys[0];
+            }
+        }
+
+        function openGithubDbModal() {
+            const currentUrl = localStorage.getItem(DB_URL_KEY) || DEFAULT_GITHUB_URL;
+            const body = `
+                <div class="space-y-3 text-xs text-slate-700">
+                    <p>Pisahkan database ke GitHub agar file aplikasi tetap ringan. Masukkan URL <strong>Raw JSON</strong> dari repository GitHub Anda:</p>
+                    <div>
+                        <label class="font-bold block mb-1">URL Raw GitHub (skp-database.json)</label>
+                        <input id="input-github-url" type="url" value="${currentUrl}" placeholder="https://raw.githubusercontent.com/username/repo/main/skp-database.json" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <button onclick="downloadDatabaseJson()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 font-semibold text-slate-800 border border-slate-300">
+                            <i class="fa-solid fa-download mr-1"></i> Unduh skp-database.json
+                        </button>
+                        <span class="text-[11px] text-slate-500 self-center">Unduh file ini lalu upload ke GitHub Anda.</span>
+                    </div>
+                    <div id="github-status-box" class="hidden p-2.5 rounded-xl text-[11px] font-medium border"></div>
+                </div>`;
+            const footer = `
+                <button onclick="resetGithubUrl()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700">Pakai Lokal</button>
+                <button onclick="closeModal()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 text-slate-700">Batal</button>
+                <button onclick="saveGithubUrl()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white">Simpan & Muat</button>`;
+            openModal('Pengaturan Database GitHub Raw', body, footer);
+        }
+
+        async function saveGithubUrl() {
+            let url = document.getElementById('input-github-url').value.trim();
+            if (!url) {
+                showToast('Masukkan URL Raw JSON terlebih dahulu!', 'error');
+                return;
+            }
+            if (url.includes('github.com') && url.includes('/blob/')) {
+                url = url
+                    .replace('https://github.com/', 'https://raw.githubusercontent.com/')
+                    .replace('/blob/', '/');
+            }
+            localStorage.setItem(DB_URL_KEY, url);
+            closeModal();
+            await loadExternalDatabase(url);
+        }
+
+        function resetGithubUrl() {
+            localStorage.removeItem(DB_URL_KEY);
+            SKP_DATA_ACTIVE = SKP_DATABASE;
+            updateDbBadge(false);
+            populateJabatanFilter();
+            populateRhkPimpinanDropdown();
+            closeModal();
+            showToast('Kembali menggunakan database bawaan lokal.', 'info');
+        }
+
+        function downloadDatabaseJson() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(SKP_DATA_ACTIVE, null, 2));
+            const a = document.createElement('a');
+            a.setAttribute("href", dataStr);
+            a.setAttribute("download", "skp-database.json");
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            showToast('File skp-database.json berhasil diunduh!', 'success');
+        }
+
+        // ============================================================
+        // MODE & JABATAN HANDLERS
+        // ============================================================
+        function setMode(mode) {
+            appState.mode = mode;
+            saveState();
+            applyModeUI();
+            renderTable();
+            showToast(`Mode diubah ke ${mode === 'trajektori' ? 'Trajektori (TW1–TW4)' : 'Non-Trajektori (Tahunan)'}`, 'info');
+        }
+
+        function applyModeUI() {
+            const btnTraj = document.getElementById('btn-mode-traj');
+            const btnNon = document.getElementById('btn-mode-nontraj');
+            const wrapPola = document.getElementById('wrap-traj-pola');
+            const wrapInputs = document.getElementById('wrap-traj-inputs');
+            const bannerTitle = document.getElementById('mode-banner-title');
+            const bannerDesc = document.getElementById('mode-banner-desc');
+            const bannerIcon = document.getElementById('mode-banner-icon');
+            const printSubtitle = document.getElementById('print-subtitle');
+
+            if (appState.mode === 'trajektori') {
+                btnTraj.className = 'flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 bg-brand-600 text-white shadow';
+                btnNon.className = 'flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 text-slate-300 hover:text-white';
+                wrapPola.classList.remove('hidden');
+                wrapInputs.classList.remove('hidden');
+                bannerTitle.textContent = 'Mode Trajektori Aktif (Bertahap per Triwulan)';
+                bannerDesc.textContent = 'Target tahunan otomatis dibagi ke dalam TW 1, TW 2, TW 3, dan TW 4 sesuai pola distribusi (Linear, Akselerasi, Front-Loaded, atau Manual).';
+                bannerIcon.className = 'fa-solid fa-chart-line text-sm';
+                printSubtitle.textContent = `TENAGA TEKNIS (${appState.jabatan}) • MODE TRAJEKTORI • ASN DIGITAL`;
+            } else {
+                btnNon.className = 'flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 bg-brand-600 text-white shadow';
+                btnTraj.className = 'flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 text-slate-300 hover:text-white';
+                wrapPola.classList.add('hidden');
+                wrapInputs.classList.add('hidden');
+                bannerTitle.textContent = 'Mode Non-Trajektori Aktif (Target Tahunan Tetap)';
+                bannerDesc.textContent = 'Target ditetapkan langsung sebagai nilai tahunan/akumulatif tanpa pembagian bertahap per triwulan.';
+                bannerIcon.className = 'fa-solid fa-minus text-sm';
+                printSubtitle.textContent = `TENAGA TEKNIS (${appState.jabatan}) • MODE NON-TRAJEKTORI • ASN DIGITAL`;
+            }
+        }
+
+        function onJabatanChange() {
+            appState.jabatan = document.getElementById('jabatan-filter').value;
+            saveState();
+            applyModeUI();
+            populateRhkPimpinanDropdown();
+            showToast(`Rekomendasi dropdown disesuaikan untuk ${appState.jabatan}`, 'info');
+        }
+
+        // ============================================================
+        // CASCADING DROPDOWNS LOGIC
+        // ============================================================
+        function populateRhkPimpinanDropdown() {
+            const list = SKP_DATA_ACTIVE[appState.jabatan] || [];
+            const select = document.getElementById('f-rhk-pimpinan');
+            select.innerHTML = list.map((item, idx) => `<option value="${item.rhkPimpinan}">${idx + 1}. ${item.rhkPimpinan}</option>`).join('');
+            onRhkPimpinanChange();
+        }
+
+        function onRhkPimpinanChange() {
+            const selectedPimpinan = document.getElementById('f-rhk-pimpinan').value;
+            const jabatanData = SKP_DATA_ACTIVE[appState.jabatan] || [];
+            const found = jabatanData.find(x => x.rhkPimpinan === selectedPimpinan) || jabatanData[0];
+
+            const selectPeg = document.getElementById('f-rhk-pegawai');
+            if (found && found.pegawaiList) {
+                selectPeg.innerHTML = found.pegawaiList.map((p, idx) => `<option value="${p.rhkPegawai}">${idx + 1}. ${p.rhkPegawai}</option>`).join('') +
+                    `<option value="__CUSTOM__">✎ Custom / Ketik Manual RHK Pegawai...</option>`;
+            }
+            onRhkPegawaiChange();
+        }
+
+        function onRhkPegawaiChange() {
+            const val = document.getElementById('f-rhk-pegawai').value;
+            const wrapCustom = document.getElementById('wrap-rhk-pegawai-custom');
+            if (val === '__CUSTOM__') {
+                wrapCustom.classList.remove('hidden');
+            } else {
+                wrapCustom.classList.add('hidden');
+                if (!appState.editingId) {
+                    const obj = findCurrentPegawaiObj();
+                    if (obj) {
+                        document.getElementById('f-satuan').value = obj.satuanDefault;
+                        document.getElementById('f-target-tahunan').value = obj.targetDefault;
+                    }
+                }
+            }
+            onAspekChange();
+            updateTrajectoryCalculation();
+        }
+
+        function onAspekChange() {
+            const aspek = document.getElementById('f-aspek').value;
+            const obj = findCurrentPegawaiObj();
+            const selectIki = document.getElementById('f-iki');
+
+            let ikiOptions = [];
+            if (obj && obj.ikiByAspek && obj.ikiByAspek[aspek]) {
+                ikiOptions = obj.ikiByAspek[aspek];
+            } else {
+                ikiOptions = [`Tingkat capaian ${aspek.toLowerCase()} pelaksanaan tugas sesuai standar`];
+            }
+
+            selectIki.innerHTML = ikiOptions.map((txt, idx) => `<option value="${txt}">${idx + 1}. ${txt}</option>`).join('') +
+                `<option value="__CUSTOM__">✎ Custom / Ketik Manual Indikator (IKI)...</option>`;
+
+            onIkiChange();
+        }
+
+        function onIkiChange() {
+            const val = document.getElementById('f-iki').value;
+            const wrapCustom = document.getElementById('wrap-iki-custom');
+            if (val === '__CUSTOM__') {
+                wrapCustom.classList.remove('hidden');
+            } else {
+                wrapCustom.classList.add('hidden');
+            }
+        }
+
+        function findCurrentPegawaiObj() {
+            const pimpinanVal = document.getElementById('f-rhk-pimpinan').value;
+            const pegawaiVal = document.getElementById('f-rhk-pegawai').value;
+            const jData = SKP_DATA_ACTIVE[appState.jabatan] || [];
+            const pObj = jData.find(x => x.rhkPimpinan === pimpinanVal);
+            if (!pObj) return null;
+            return pObj.pegawaiList.find(p => p.rhkPegawai === pegawaiVal) || pObj.pegawaiList[0];
+        }
+
+        // ============================================================
+        // TRAJECTORY DISTRIBUTION ENGINE
+        // ============================================================
+        function setPola(pola, recalc = true) {
+            appState.pola = pola;
+            document.querySelectorAll('.pola-btn').forEach(btn => {
+                if (btn.getAttribute('data-pola') === pola) {
+                    btn.className = 'pola-btn px-3 py-2 rounded-xl text-xs font-bold border transition bg-brand-600 text-white border-brand-600 shadow-sm';
+                } else {
+                    btn.className = 'pola-btn px-3 py-2 rounded-xl text-xs font-semibold border transition bg-white text-slate-600 border-slate-300 hover:bg-slate-100';
+                }
+            });
+            if (recalc) updateTrajectoryCalculation();
+        }
+
+        function formatNum(num) {
+            return Number.isInteger(num) ? num : parseFloat(num.toFixed(1));
+        }
+
+        function updateTrajectoryCalculation() {
+            const target = parseFloat(document.getElementById('f-target-tahunan').value) || 0;
+            const satuan = document.getElementById('f-satuan').value;
+            document.getElementById('badge-satuan-preview').textContent = satuan;
+
+            if (appState.pola === 'manual') return;
+
+            let tw1 = 0, tw2 = 0, tw3 = 0, tw4 = target;
+            if (satuan === '%') {
+                if (appState.pola === 'linear') {
+                    tw1 = formatNum(target * 0.25); tw2 = formatNum(target * 0.50); tw3 = formatNum(target * 0.75); tw4 = target;
+                } else if (appState.pola === 'akselerasi') {
+                    tw1 = formatNum(target * 0.10); tw2 = formatNum(target * 0.30); tw3 = formatNum(target * 0.60); tw4 = target;
+                } else if (appState.pola === 'frontloaded') {
+                    tw1 = formatNum(target * 0.40); tw2 = formatNum(target * 0.70); tw3 = formatNum(target * 0.90); tw4 = target;
+                }
+            } else {
+                const useRound = target >= 4;
+                const calc = (pct) => useRound ? Math.round(target * pct) : formatNum(target * pct);
+                if (appState.pola === 'linear') {
+                    tw1 = calc(0.25); tw2 = calc(0.50); tw3 = calc(0.75); tw4 = target;
+                } else if (appState.pola === 'akselerasi') {
+                    tw1 = calc(0.10); tw2 = calc(0.30); tw3 = calc(0.60); tw4 = target;
+                } else if (appState.pola === 'frontloaded') {
+                    tw1 = calc(0.40); tw2 = calc(0.70); tw3 = calc(0.90); tw4 = target;
+                }
+            }
+
+            document.getElementById('f-tw1').value = tw1;
+            document.getElementById('f-tw2').value = tw2;
+            document.getElementById('f-tw3').value = tw3;
+            document.getElementById('f-tw4').value = tw4;
+        }
+
+        function onManualTwInput() {
+            setPola('manual', false);
+        }
+
+        // ============================================================
+        // CRUD: TAMBAH / EDIT / HAPUS RHK
+        // ============================================================
+        function getEffectiveRhkPegawai() {
+            const sel = document.getElementById('f-rhk-pegawai').value;
+            if (sel === '__CUSTOM__') {
+                return document.getElementById('f-rhk-pegawai-custom').value.trim();
+            }
+            return sel.trim();
+        }
+
+        function getEffectiveIKI() {
+            const sel = document.getElementById('f-iki').value;
+            if (sel === '__CUSTOM__') {
+                return document.getElementById('f-iki-custom').value.trim();
+            }
+            return sel.trim();
+        }
+
+        function submitRHK() {
+            const rhkPimpinan = document.getElementById('f-rhk-pimpinan').value.trim();
+            const rhkPegawai = getEffectiveRhkPegawai();
+            const iki = getEffectiveIKI();
+            const jenis = document.getElementById('f-jenis').value;
+            const aspek = document.getElementById('f-aspek').value;
+            const satuan = document.getElementById('f-satuan').value;
+            const targetTahunan = parseFloat(document.getElementById('f-target-tahunan').value) || 0;
+            const tw1 = parseFloat(document.getElementById('f-tw1').value) || 0;
+            const tw2 = parseFloat(document.getElementById('f-tw2').value) || 0;
+            const tw3 = parseFloat(document.getElementById('f-tw3').value) || 0;
+            const tw4 = parseFloat(document.getElementById('f-tw4').value) || targetTahunan;
+
+            if (!rhkPegawai || !iki) {
+                showToast('Mohon lengkapi RHK Pegawai dan Indikator (IKI)!', 'error');
+                return;
+            }
+
+            const payload = {
+                id: appState.editingId || Date.now(),
+                jenis,
+                mode: appState.mode,
+                jabatan: appState.jabatan,
+                rhkPimpinan,
+                rhkPegawai,
+                aspek,
+                iki,
+                satuan,
+                targetTahunan,
+                pola: appState.pola,
+                tw1, tw2, tw3, tw4
+            };
+
+            if (appState.editingId) {
+                const idx = appState.items.findIndex(x => x.id === appState.editingId);
+                if (idx > -1) appState.items[idx] = payload;
+                showToast('Baris RHK berhasil diperbarui!', 'success');
+                cancelEdit();
+            } else {
+                appState.items.push(payload);
+                showToast('RHK ditambahkan ke daftar panduan!', 'success');
+            }
+
+            saveState();
+            renderTable();
+        }
+
+        function editRow(id) {
+            const item = appState.items.find(x => x.id === id);
+            if (!item) return;
+
+            appState.editingId = id;
+            appState.mode = item.mode;
+            appState.jabatan = item.jabatan || appState.jabatan;
+
+            document.getElementById('jabatan-filter').value = appState.jabatan;
+            applyModeUI();
+            populateRhkPimpinanDropdown();
+
+            document.getElementById('f-jenis').value = item.jenis;
+            document.getElementById('f-rhk-pimpinan').value = item.rhkPimpinan;
+            onRhkPimpinanChange();
+
+            const pegSelect = document.getElementById('f-rhk-pegawai');
+            if ([...pegSelect.options].some(o => o.value === item.rhkPegawai)) {
+                pegSelect.value = item.rhkPegawai;
+                document.getElementById('wrap-rhk-pegawai-custom').classList.add('hidden');
+            } else {
+                pegSelect.value = '__CUSTOM__';
+                document.getElementById('wrap-rhk-pegawai-custom').classList.remove('hidden');
+                document.getElementById('f-rhk-pegawai-custom').value = item.rhkPegawai;
+            }
+
+            document.getElementById('f-aspek').value = item.aspek;
+            onAspekChange();
+
+            const ikiSelect = document.getElementById('f-iki');
+            if ([...ikiSelect.options].some(o => o.value === item.iki)) {
+                ikiSelect.value = item.iki;
+                document.getElementById('wrap-iki-custom').classList.add('hidden');
+            } else {
+                ikiSelect.value = '__CUSTOM__';
+                document.getElementById('wrap-iki-custom').classList.remove('hidden');
+                document.getElementById('f-iki-custom').value = item.iki;
+            }
+
+            document.getElementById('f-satuan').value = item.satuan;
+            document.getElementById('f-target-tahunan').value = item.targetTahunan;
+            document.getElementById('badge-satuan-preview').textContent = item.satuan;
+            setPola(item.pola || 'manual', false);
+            document.getElementById('f-tw1').value = item.tw1;
+            document.getElementById('f-tw2').value = item.tw2;
+            document.getElementById('f-tw3').value = item.tw3;
+            document.getElementById('f-tw4').value = item.tw4;
+
+            document.getElementById('editing-badge').classList.remove('hidden');
+            document.getElementById('btn-cancel-edit').classList.remove('hidden');
+            document.getElementById('btn-submit-text').textContent = 'Simpan Perubahan Baris';
+            document.getElementById('btn-submit-icon').className = 'fa-solid fa-check';
+            document.getElementById('form-card').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function cancelEdit() {
+            appState.editingId = null;
+            document.getElementById('editing-badge').classList.add('hidden');
+            document.getElementById('btn-cancel-edit').classList.add('hidden');
+            document.getElementById('btn-submit-text').textContent = 'Tambahkan ke Daftar Panduan';
+            document.getElementById('btn-submit-icon').className = 'fa-solid fa-plus';
+        }
+
+        function deleteRow(id) {
+            appState.items = appState.items.filter(x => x.id !== id);
+            if (appState.editingId === id) cancelEdit();
+            saveState();
+            renderTable();
+            showToast('Baris RHK dihapus.', 'info');
+        }
+
+        function loadSampleData() {
+            appState.items = JSON.parse(JSON.stringify(DEFAULT_SAMPLE_ITEMS));
+            saveState();
+            renderTable();
+            showToast('Contoh lengkap Tenaga Teknis berhasil dimuat!', 'success');
+        }
+
+        function confirmReset() {
+            openModal(
+                'Reset Daftar ke Default?',
+                '<p>Semua item RHK di tabel panduan akan dikembalikan ke contoh awal. Lanjutkan?</p>',
+                `<button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 text-slate-700">Batal</button>
+                 <button onclick="resetAll()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white">Ya, Reset</button>`
+            );
+        }
+
+        function resetAll() {
+            appState.items = JSON.parse(JSON.stringify(DEFAULT_SAMPLE_ITEMS));
+            cancelEdit();
+            saveState();
+            renderTable();
+            closeModal();
+            showToast('Daftar berhasil direset ke default.', 'info');
+        }
+
+        // ============================================================
+        // RENDER TABLE
+        // ============================================================
+        function renderTable() {
+            const tbody = document.getElementById('rhk-table-body');
+            document.getElementById('count-badge').textContent = `${appState.items.length} Item`;
+
+            if (appState.items.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="py-10 text-center text-slate-400">
+                            <i class="fa-regular fa-folder-open text-2xl mb-2 block"></i>
+                            Belum ada RHK dalam daftar panduan. Silakan susun di formulir atas atau klik <strong>Muat Contoh</strong>.
+                        </td>
+                    </tr>`;
+                return;
+            }
+
+            tbody.innerHTML = appState.items.map((item, idx) => {
+                const targetStr = `${item.targetTahunan} ${item.satuan}`;
+                const isTraj = item.mode === 'trajektori';
+                const badgeMode = isTraj
+                    ? `<span class="inline-block bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-bold px-2 py-0.5 rounded-full">Trajektori</span>`
+                    : `<span class="inline-block bg-slate-100 text-slate-600 border border-slate-300 text-[10px] font-bold px-2 py-0.5 rounded-full">Non-Trajektori</span>`;
+
+                return `
+                <tr class="hover:bg-slate-50/90 transition align-top">
+                    <td class="py-3 px-3 text-center font-bold text-slate-700">${idx + 1}</td>
+                    <td class="py-3 px-3">
+                        <div class="flex items-start justify-between gap-1.5">
+                            <p class="text-slate-800 leading-snug">${escapeHtml(item.rhkPimpinan)}</p>
+                            <button onclick="copyByData('${escapeAttr(item.rhkPimpinan)}', 'RHK Pimpinan')" class="copy-btn-inline shrink-0 text-slate-400 hover:text-brand-600 p-1 rounded" title="Copy RHK Pimpinan">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                    </td>
+                    <td class="py-3 px-3">
+                        <div class="flex items-start justify-between gap-1.5">
+                            <div>
+                                <div class="flex items-center gap-1.5 mb-1">
+                                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${item.jenis === 'Utama' ? 'bg-blue-50 text-blue-700' : 'bg-amber-50 text-amber-700'}">${item.jenis}</span>
+                                    ${badgeMode}
+                                </div>
+                                <p class="font-semibold text-slate-900 leading-snug">${escapeHtml(item.rhkPegawai)}</p>
+                            </div>
+                            <button onclick="copyByData('${escapeAttr(item.rhkPegawai)}', 'RHK Pegawai')" class="copy-btn-inline shrink-0 text-slate-400 hover:text-brand-600 p-1 rounded" title="Copy RHK Pegawai">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                    </td>
+                    <td class="py-3 px-3 text-center">
+                        <span class="inline-block bg-slate-100 text-slate-800 font-semibold px-2 py-1 rounded-lg">${item.aspek}</span>
+                    </td>
+                    <td class="py-3 px-3">
+                        <div class="flex items-start justify-between gap-1.5">
+                            <p class="text-slate-800 leading-snug">${escapeHtml(item.iki)}</p>
+                            <button onclick="copyByData('${escapeAttr(item.iki)}', 'Indikator (IKI)')" class="copy-btn-inline shrink-0 text-slate-400 hover:text-brand-600 p-1 rounded" title="Copy Indikator">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                    </td>
+                    <td class="py-3 px-3 text-center">
+                        <div class="inline-flex items-center gap-1 bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded-lg font-bold">
+                            <span>${targetStr}</span>
+                            <button onclick="copyByData('${escapeAttr(targetStr)}', 'Target Tahunan')" class="copy-btn-inline text-emerald-600 hover:text-emerald-900 ml-0.5" title="Copy Target Tahunan">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                    </td>
+                    <td class="py-3 px-3">
+                        ${isTraj ? `
+                            <div class="grid grid-cols-2 gap-1.5">
+                                ${['tw1', 'tw2', 'tw3', 'tw4'].map((k, i) => `
+                                    <div class="flex items-center justify-between bg-indigo-50/70 border border-indigo-100 px-2 py-1 rounded-md">
+                                        <span class="text-[10px] font-bold text-indigo-800">TW${i + 1}: <span class="text-slate-900">${item[k]}</span></span>
+                                        <button onclick="copyByData('${escapeAttr(item[k] + ' ' + item.satuan)}', 'Target TW${i + 1}')" class="copy-btn-inline text-brand-500 hover:text-brand-800" title="Copy TW${i + 1}">
+                                            <i class="fa-regular fa-copy text-[10px]"></i>
+                                        </button>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        ` : `
+                            <span class="text-slate-400 italic text-[11px]">Tahunan Tetap (${targetStr})</span>
+                        `}
+                    </td>
+                    <td class="py-3 px-3 text-center no-print">
+                        <div class="flex items-center justify-center gap-1">
+                            <button onclick="copyRowOneLine(${item.id})" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-brand-100 text-slate-600 hover:text-brand-700 transition" title="Salin 1 Baris RHK">
+                                <i class="fa-regular fa-copy text-xs"></i>
+                            </button>
+                            <button onclick="editRow(${item.id})" class="w-7 h-7 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-600 hover:text-amber-700 transition" title="Edit Baris">
+                                <i class="fa-solid fa-pen text-xs"></i>
+                            </button>
+                            <button onclick="deleteRow(${item.id})" class="w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 hover:text-rose-700 transition" title="Hapus Baris">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        // ============================================================
+        // 1-CLICK COPY UTILITIES (Safe for iFrame)
+        // ============================================================
+        function copyText(text, label = 'Teks') {
+            const clean = String(text || '').trim().replace(/\s+/g, ' ');
+            const textarea = document.createElement('textarea');
+            textarea.value = clean;
+            textarea.style.position = 'fixed';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(`Berhasil disalin! (${label})`, 'success');
+            } catch (err) {
+                showToast('Gagal menyalin teks.', 'error');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function copyByData(text, label) {
+            copyText(text, label);
+        }
+
+        function copyFromField(id, label) {
+            copyText(document.getElementById(id).value, label);
+        }
+
+        function copyEffectiveRhkPegawai() {
+            copyText(getEffectiveRhkPegawai(), 'RHK Pegawai');
+        }
+
+        function copyEffectiveIKI() {
+            copyText(getEffectiveIKI(), 'Indikator (IKI)');
+        }
+
+        function getTargetFormatted() {
+            return `${document.getElementById('f-target-tahunan').value} ${document.getElementById('f-satuan').value}`;
+        }
+
+        function getTwFormatted(twKey) {
+            return `${document.getElementById('f-' + twKey).value} ${document.getElementById('f-satuan').value}`;
+        }
+
+        function copyDraftLine() {
+            const rp = document.getElementById('f-rhk-pimpinan').value;
+            const rpeg = getEffectiveRhkPegawai();
+            const aspek = document.getElementById('f-aspek').value;
+            const iki = getEffectiveIKI();
+            const target = getTargetFormatted();
+            let txt = `RHK Pimpinan: ${rp} | RHK Pegawai: ${rpeg} | Aspek: ${aspek} | IKI: ${iki} | Target Tahunan: ${target}`;
+            if (appState.mode === 'trajektori') {
+                txt += ` | TW1: ${getTwFormatted('tw1')}, TW2: ${getTwFormatted('tw2')}, TW3: ${getTwFormatted('tw3')}, TW4: ${getTwFormatted('tw4')}`;
+            }
+            copyText(txt, '1 Baris Draf RHK');
+        }
+
+        function copyRowOneLine(id) {
+            const item = appState.items.find(x => x.id === id);
+            if (!item) return;
+            const target = `${item.targetTahunan} ${item.satuan}`;
+            let txt = `[${item.jenis}] RHK Pimpinan: ${item.rhkPimpinan} | RHK Pegawai: ${item.rhkPegawai} | Aspek: ${item.aspek} | IKI: ${item.iki} | Target: ${target}`;
+            if (item.mode === 'trajektori') {
+                txt += ` | TW1: ${item.tw1} ${item.satuan}, TW2: ${item.tw2} ${item.satuan}, TW3: ${item.tw3} ${item.satuan}, TW4: ${item.tw4} ${item.satuan}`;
+            }
+            copyText(txt, '1 Baris RHK');
+        }
+
+        function copyAllTabSeparated() {
+            if (appState.items.length === 0) {
+                showToast('Tabel masih kosong!', 'error');
+                return;
+            }
+            const header = ['No', 'Jenis', 'Mode', 'RHK Pimpinan', 'RHK Pegawai', 'Aspek', 'Indikator (IKI)', 'Target Tahunan', 'Satuan', 'TW1', 'TW2', 'TW3', 'TW4'].join('\t');
+            const rows = appState.items.map((item, idx) => [
+                idx + 1,
+                item.jenis,
+                item.mode === 'trajektori' ? 'Trajektori' : 'Non-Trajektori',
+                item.rhkPimpinan,
+                item.rhkPegawai,
+                item.aspek,
+                item.iki,
+                item.targetTahunan,
+                item.satuan,
+                item.mode === 'trajektori' ? item.tw1 : '-',
+                item.mode === 'trajektori' ? item.tw2 : '-',
+                item.mode === 'trajektori' ? item.tw3 : '-',
+                item.mode === 'trajektori' ? item.tw4 : '-'
+            ].join('\t'));
+
+            const tsv = [header, ...rows].join('\n');
+            const textarea = document.createElement('textarea');
+            textarea.value = tsv;
+            textarea.style.position = 'fixed';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Seluruh tabel disalin! Siap ditempel (Paste) ke Excel/Spreadsheet.', 'success');
+            } catch (e) {
+                showToast('Gagal menyalin tabel.', 'error');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // ============================================================
+        // HELPERS: ESCAPE, MODAL, TOAST
+        // ============================================================
+        function escapeHtml(str) {
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+        function escapeAttr(str) {
+            return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+        }
+
+        function openModal(title, bodyHTML, footerHTML) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').innerHTML = bodyHTML;
+            document.getElementById('modal-footer').innerHTML = footerHTML;
+            document.getElementById('custom-modal').classList.remove('hidden');
+            document.getElementById('custom-modal').classList.add('flex');
+        }
+        function closeModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+            document.getElementById('custom-modal').classList.remove('flex');
+        }
+
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const styles = {
+                success: 'bg-emerald-600 text-white',
+                info: 'bg-slate-900 text-white',
+                error: 'bg-rose-600 text-white'
+            };
+            const icons = {
+                success: 'fa-circle-check',
+                info: 'fa-circle-info',
+                error: 'fa-circle-exclamation'
+            };
+            const el = document.createElement('div');
+            el.className = `${styles[type]} px-4 py-2.5 rounded-xl shadow-xl text-xs font-semibold flex items-center gap-2 transition-all duration-300`;
+            el.innerHTML = `<i class="fa-solid ${icons[type]}"></i> <span>${msg}</span>`;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(8px)';
+                setTimeout(() => el.remove(), 300);
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
