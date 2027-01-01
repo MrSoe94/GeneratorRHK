@@ -34,6 +34,17 @@
         body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
         .copy-btn-inline { transition: all 0.15s ease; }
         .copy-btn-inline:active { transform: scale(0.92); }
+        /* Dropdown Scrollable Max 15 Pilihan */
+        select.scroll-max-15 {
+            overflow-y: auto;
+        }
+        select.scroll-max-15[size] {
+            max-height: 22rem;
+            overflow-y: auto;
+            position: relative;
+            z-index: 40;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15);
+        }
         @media print {
             .no-print { display: none !important; }
             body { background: #ffffff !important; }
@@ -142,7 +153,7 @@
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">
                         Jabatan / Kelompok Tenaga Teknis
                     </label>
-                    <select id="jabatan-filter" onchange="onJabatanChange()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <select id="jabatan-filter" onchange="this.size=1; this.blur(); onJabatanChange()" onfocus="if(this.options.length > 1) this.size = Math.min(this.options.length, 15)" onblur="this.size=1" class="scroll-max-15 w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
                         <option value="Penata Layanan Operasional">Penata Layanan Operasional</option>
                         <option value="Pengadministrasi Perkantoran">Pengadministrasi Perkantoran</option>
                         <option value="Operator Layanan Operasional">Operator Layanan Operasional</option>
@@ -167,7 +178,7 @@
                             <i class="fa-regular fa-copy"></i> Copy RHK Pimpinan
                         </button>
                     </div>
-                    <select id="f-rhk-pimpinan" onchange="onRhkPimpinanChange()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"></select>
+                    <select id="f-rhk-pimpinan" onchange="this.size=1; this.blur(); onRhkPimpinanChange()" onfocus="if(this.options.length > 1) this.size = Math.min(this.options.length, 15)" onblur="this.size=1" class="scroll-max-15 w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"></select>
                 </div>
 
                 <!-- Baris 3: RHK Pegawai -->
@@ -178,7 +189,7 @@
                             <i class="fa-regular fa-copy"></i> Copy RHK Pegawai
                         </button>
                     </div>
-                    <select id="f-rhk-pegawai" onchange="onRhkPegawaiChange()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"></select>
+                    <select id="f-rhk-pegawai" onchange="this.size=1; this.blur(); onRhkPegawaiChange()" onfocus="if(this.options.length > 1) this.size = Math.min(this.options.length, 15)" onblur="this.size=1" class="scroll-max-15 w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"></select>
                     <div id="wrap-rhk-pegawai-custom" class="hidden mt-2">
                         <input id="f-rhk-pegawai-custom" type="text" placeholder="Ketik manual RHK Pegawai di sini..." class="w-full px-3 py-2 rounded-xl border border-brand-300 bg-brand-50/40 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
                     </div>
@@ -202,7 +213,7 @@
                             <i class="fa-regular fa-copy"></i> Copy Indikator
                         </button>
                     </div>
-                    <select id="f-iki" onchange="onIkiChange()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"></select>
+                    <select id="f-iki" onchange="this.size=1; this.blur(); onIkiChange()" onfocus="if(this.options.length > 1) this.size = Math.min(this.options.length, 15)" onblur="this.size=1" class="scroll-max-15 w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"></select>
                     <div id="wrap-iki-custom" class="hidden mt-2">
                         <input id="f-iki-custom" type="text" placeholder="Ketik manual Indikator Kinerja Individu (IKI) di sini..." class="w-full px-3 py-2 rounded-xl border border-brand-300 bg-brand-50/40 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
                     </div>
