@@ -392,8 +392,13 @@
                     <input id="h-aktivitas" type="text" placeholder="Contoh: Memverifikasi 10 berkas permohonan layanan operasional..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
                 </div>
                 <div class="md:col-span-2">
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Output / Jumlah</label>
-                    <input id="h-output" type="text" placeholder="Contoh: 10 Berkas" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">
+                        Output / Jumlah <span id="h-output-satuan-badge" class="ml-1 text-[10px] font-semibold text-brand-700 bg-brand-50 px-1.5 py-0.5 rounded"></span>
+                    </label>
+                    <div class="flex items-center gap-1.5">
+                        <input id="h-output" type="number" step="any" min="0" placeholder="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <span id="h-output-satuan-label" class="shrink-0 text-xs font-bold text-slate-600 bg-slate-100 border border-slate-200 px-2.5 py-2 rounded-xl">-</span>
+                    </div>
                 </div>
                 <div class="md:col-span-4">
                     <label class="block text-xs font-bold text-slate-700 mb-1">Bukti Dukung (Link / Dokumen)</label>
@@ -1151,66 +1156,62 @@
             if (!sel) return;
             if (appState.items.length === 0) {
                 sel.innerHTML = `<option value="">-- Tambahkan RHK di atas terlebih dahulu --</option>`;
+                updateHarianSatuanFromRhk();
                 updateHarianTemplateOptions();
                 return;
             }
             sel.innerHTML = appState.items.map((item, idx) =>
-                `<option value="${escapeAttr(item.rhkPegawai)}">${idx + 1}. ${escapeHtml(item.rhkPegawai)}</option>`
+                `<option value="${escapeAttr(item.rhkPegawai)}" data-satuan="${escapeAttr(item.satuan)}">${idx + 1}. ${escapeHtml(item.rhkPegawai)} (${escapeHtml(item.satuan)})</option>`
             ).join('');
+            updateHarianSatuanFromRhk();
             updateHarianTemplateOptions();
         }
 
-        function getAllAktivitasFromDb() {
-            // Jika file JSON GitHub Raw memiliki properti aktivitasHarian, prioritaskan dari database eksternal
-            if (SKP_DATA_ACTIVE && Array.isArray(SKP_DATA_ACTIVE.aktivitasHarian) && SKP_DATA_ACTIVE.aktivitasHarian.length > 0) {
-                return SKP_DATA_ACTIVE.aktivitasHarian.map(item =>
-                    typeof item === 'string' ? { kategori: 'umum', text: item } : item
-                );
+        function updateHarianSatuanFromRhk() {
+            const sel = document.getElementById('h-rhk-ref');
+            const label = document.getElementById('h-output-satuan-label');
+            const badge = document.getElementById('h-output-satuan-badge');
+            if (!sel || !label) return;
+            const opt = sel.options[sel.selectedIndex];
+            const satuan = (opt && opt.dataset && opt.dataset.satuan) ? opt.dataset.satuan : '';
+            label.textContent = satuan || '-';
+            if (badge) {
+                badge.textContent = satuan ? `(${satuan})` : '';
             }
-            return DEFAULT_AKTIVITAS_HARIAN_DB;
         }
-
         function updateHarianTemplateOptions() {
+            updateHarianSatuanFromRhk();
             const tplSel = document.getElementById('h-aktivitas-template');
-            const rhkSel = document.getElementById('h-rhk-ref');
             const countBadge = document.getElementById('h-template-count');
-            if (!tplSel || !rhkSel) return;
+            if (!tplSel) return;
 
-            const rhkText = (rhkSel.value || '').toLowerCase();
-            const allDb = getAllAktivitasFromDb();
+            // Ambil template dari JSON jika tersedia, jika tidak gunakan 50 template default lokal
+            const sourceDb = (SKP_DATA_ACTIVE && Array.isArray(SKP_DATA_ACTIVE.aktivitasHarian) && SKP_DATA_ACTIVE.aktivitasHarian.length > 0)
+                ? SKP_DATA_ACTIVE.aktivitasHarian
+                : DEFAULT_AKTIVITAS_HARIAN_DB;
 
-            // Tentukan kategori paling cocok berdasarkan kata kunci RHK yang dipilih
-            let matchedCats = [];
-            if (/pengaduan|keluhan|aduan/.test(rhkText)) matchedCats.push('pengaduan');
-            if (/laporan|evaluasi|data|informasi|dashboard|rekapitulasi|statistik|monitoring/.test(rhkText)) matchedCats.push('data');
-            if (/koordinasi|sosialisasi|edukasi|sop|pedoman|inovasi|rapat/.test(rhkText)) matchedCats.push('koordinasi');
-            if (/arsip|surat|administrasi|kepegawaian|absensi|cuti|atk|dokumen|rekonsiliasi/.test(rhkText)) matchedCats.push('arsip');
-            if (/operator|sistem|perangkat|sarana|prasarana|pemeliharaan|perbaikan|aset|instalasi/.test(rhkText)) matchedCats.push('teknis');
-            if (/layanan|verifikasi|fasilitasi|operasional|permohonan/.test(rhkText)) matchedCats.push('layanan');
+            const rhkRef = (document.getElementById('h-rhk-ref')?.value || '').toLowerCase();
 
-            // Urutkan: template yang paling relevan tampil di paling atas, sisanya tetap tersedia di bawahnya
-            const relevan = matchedCats.length > 0
-                ? allDb.filter(t => matchedCats.includes(t.kategori))
-                : [];
-            const lainnya = matchedCats.length > 0
-                ? allDb.filter(t => !matchedCats.includes(t.kategori))
-                : allDb;
+            // Prioritaskan template yang kategorinya relevan dengan RHK yang dipilih
+            const scored = sourceDb.map(item => {
+                const text = typeof item === 'string' ? item : (item.text || '');
+                const kat = typeof item === 'object' && item.kategori ? String(item.kategori).toLowerCase() : '';
+                let score = 0;
+                if (rhkRef && kat && rhkRef.includes(kat)) score = 2;
+                else if (rhkRef && text && rhkRef.split(/\s+/).some(w => w.length > 4 && text.toLowerCase().includes(w))) score = 1;
+                return { text, kat, score };
+            }).filter(x => x.text);
 
-            let html = `<option value="">-- Pilih dari ${allDb.length} template uraian aktivitas (diurutkan sesuai RHK) --</option>`;
-            if (relevan.length > 0) {
-                html += `<optgroup label="★ Paling Relevan dengan RHK Terpilih (${relevan.length})">`;
-                html += relevan.map((t, i) => `<option value="${escapeAttr(t.text)}">${i + 1}. ${escapeHtml(t.text)}</option>`).join('');
-                html += `</optgroup>`;
-                html += `<optgroup label="Template Aktivitas Lainnya (${lainnya.length})">`;
-                html += lainnya.map((t, i) => `<option value="${escapeAttr(t.text)}">${relevan.length + i + 1}. ${escapeHtml(t.text)}</option>`).join('');
-                html += `</optgroup>`;
-            } else {
-                html += allDb.map((t, i) => `<option value="${escapeAttr(t.text)}">${i + 1}. ${escapeHtml(t.text)}</option>`).join('');
-            }
+            scored.sort((a, b) => b.score - a.score);
 
-            tplSel.innerHTML = html;
+            tplSel.innerHTML = `<option value="">-- Pilih contoh uraian aktivitas untuk mengisi otomatis --</option>` +
+                scored.map(item => {
+                    const label = item.kat ? `[${item.kat.toUpperCase()}] ${item.text}` : item.text;
+                    return `<option value="${escapeAttr(item.text)}">${escapeHtml(label)}</option>`;
+                }).join('');
+
             if (countBadge) {
-                countBadge.textContent = `${relevan.length > 0 ? relevan.length + ' Relevan / ' : ''}${allDb.length} Total`;
+                countBadge.textContent = `${scored.length} Opsi`;
             }
         }
 
@@ -1226,15 +1227,19 @@
         }
 
         function addHarian() {
-            const tanggal = document.getElementById('h-tanggal').value;
-            const mulai = document.getElementById('h-mulai').value || '08:00';
-            const selesai = document.getElementById('h-selesai').value || '16:00';
-            const rhkRef = document.getElementById('h-rhk-ref').value.trim();
-            const aktivitas = document.getElementById('h-aktivitas').value.trim();
-            const output = document.getElementById('h-output').value.trim();
-            const bukti = document.getElementById('h-bukti').value.trim() || '-';
+            const tanggal = document.getElementById('h-tanggal')?.value || '';
+            const mulai = document.getElementById('h-mulai')?.value || '08:00';
+            const selesai = document.getElementById('h-selesai')?.value || '16:00';
+            const rhkSel = document.getElementById('h-rhk-ref');
+            const rhkRef = rhkSel ? rhkSel.value.trim() : '';
+            const aktivitas = document.getElementById('h-aktivitas')?.value.trim() || '';
+            const outputVal = document.getElementById('h-output')?.value.trim() || '';
+            const opt = rhkSel && rhkSel.selectedIndex >= 0 ? rhkSel.options[rhkSel.selectedIndex] : null;
+            const satuan = (opt && opt.dataset && opt.dataset.satuan) ? opt.dataset.satuan : '';
+            const output = outputVal ? (satuan ? `${outputVal} ${satuan}` : outputVal) : '';
+            const bukti = document.getElementById('h-bukti')?.value.trim() || '-';
 
-            if (!tanggal || !aktivitas || !output) {
+            if (!tanggal || !aktivitas || !outputVal) {
                 showToast('Mohon isi Tanggal, Uraian Aktivitas, dan Output!', 'error');
                 return;
             }
